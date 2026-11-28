@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <link rel="stylesheet" href="theme.css?v=10">
 </head>
 <body>
@@ -70,6 +70,30 @@
     </div>
   </section>
 
+  <!-- 購入金額特典(12/2終了後は sec--b に切り替え、ガチャと色が並ばないようにする) -->
+  <section class="sec sec--a gift" id="gift" data-title="購入金額特典">
+    <h2 class="h2"><small>対象商品のお買い上げ金額に応じて</small>購入金額特典</h2>
+    <p class="term"><span>12/3<small>(木)</small> 10:00</span><span>〜12/11<small>(金)</small> 1:59</span></p>
+    <p class="state" data-state="gift"></p>
+    <div class="panel">
+    <ol class="tiers">
+      <li class="tier"><p class="tier__a"><b>6,500</b><span>円以上</span></p><ul class="tier__g"><li>マスカラリムーバー</li><li>シートマスク1枚</li></ul></li>
+      <li class="tier"><p class="tier__a"><b>9,000</b><span>円以上</span></p><ul class="tier__g"><li>マスカラリムーバー</li><li>シートマスク1枚</li><li class="add">クレンジングミニ</li></ul></li>
+      <li class="tier"><p class="tier__a"><b>13,000</b><span>円以上</span></p><ul class="tier__g"><li>マスカラリムーバー</li><li>シートマスク1枚</li><li>クレンジングミニ</li><li class="add">洗顔ハーフ</li></ul></li>
+    </ol>
+    <div class="gift__tgt">
+      <p class="gift__lbl">対象商品</p>
+      <ul>
+        <li><a href="#skin">スキンケア30%OFFの8商品</a></li>
+        <li><a href="#more">20%OFFのシートマスク2種・<wbr>選べる楽天市場限定セット</a></li>
+        <li>ピュアマスク(7枚入り・4袋／8袋セット・大容量ボックス)</li>
+        <li><a href="#serum">美容液4種</a>(12/6〜12/9のみ)</li>
+      </ul>
+    </div>
+    <p class="note">※1回のご注文の合計金額(税込)が対象です。<br>※ポケモンパッケージ美容液・トイストーリーコラボ美容液は対象外です。<br>※Yunthガチャの特典とは別です。</p>
+    </div>
+  </section>
+
   <!-- 先行 PDRN(12/2終了後は自動で非表示) -->
   <section class="sec sec--b pdrn" id="pdrn" data-title="12/2 先行企画">
     <h2 class="h2"><small>スーパーSALE先行企画</small>生PDRN&#8288;<sup>※2</sup>美容液</h2>
@@ -84,6 +108,13 @@
       <p class="p10__l">さらに</p>
       <p class="p10__m">ポイント<span class="pt"><b>10</b><i>倍</i></span></p>
       <p class="note">※獲得ポイントには上限があります。</p>
+    </div>
+    <div class="perk">
+      <p class="perk__h">さらに 購入特典</p>
+      <dl class="perk__l">
+        <div class="perk__r"><dt class="perk__d">1箱</dt><dd class="perk__g">VCパウチ2包</dd></div>
+        <div class="perk__r"><dt class="perk__d">2箱</dt><dd class="perk__g">VCパウチ2包＋VCシートマスク1枚</dd></div>
+      </dl>
     </div>
     <p class="calc"><span class="num">3,960</span>円(税込)<strong>クーポン利用で<br><b>3,168</b><em>円</em></strong></p>
     <a class="btn btn--hot" data-item="yb-126-001" href="#">商品ページへ</a>
@@ -128,6 +159,17 @@
       <p class="p10__d"><span>12/3<small>(木)</small></span><span>12/4<small>(金)</small></span><span>12/5<small>(土)</small></span><span>12/10<small>(木)</small></span></p>
       <p class="note">12/3は10:00から<br>※獲得ポイントには上限があります。</p>
     </div>
+    <div class="perk">
+      <p class="perk__h">さらに 日替わり先着特典</p>
+      <dl class="perk__l">
+        <div class="perk__r"><dt class="perk__d">12/3<small>(木)</small><span>先着4,000名</span></dt><dd class="perk__g">クレンジングパウチ2包<br>＋VCシートマスク1枚</dd></div>
+        <div class="perk__r"><dt class="perk__d">12/4<small>(金)</small><span>先着5,000名</span></dt><dd class="perk__g">化粧水パウチ2包<br>＋AZシートマスク1枚</dd></div>
+        <div class="perk__r"><dt class="perk__d">12/5<small>(土)</small><span>先着5,500名</span></dt><dd class="perk__g">乳液ミニ<br>＋VCシートマスク1枚</dd></div>
+        <div class="perk__r"><dt class="perk__d">12/6〜9</dt><dd class="perk__g"><a href="#gift">購入金額特典</a>が対象</dd></div>
+        <div class="perk__r"><dt class="perk__d">12/10<small>(木)</small>〜<span>先着4,000名</span></dt><dd class="perk__g">乳液ミニ<br>＋AZシートマスク1枚</dd></div>
+      </dl>
+      <p class="note">※12/3は10:00から、12/10は12/11 1:59まで。<br>※各日なくなり次第終了です。Yunthガチャの特典とは別です。</p>
+    </div>
     <div class="serums" data-serums></div>
     <p class="note">※1 メラニンの生成を抑え、しみ・そばかすを防ぐ　<span class="nw">※2 サーモン抽出物：DNA-Na(整肌)</span><br>＊医薬部外品 薬用ホワイトエッセンスPVC α／薬用VAセラム</p>
     </div>
@@ -144,6 +186,7 @@
       <a class="btn btn--gold" data-link="skinCoupon" href="#skin">30%OFFクーポン獲得</a>
     </div>
     <div class="rows" data-skins></div>
+    <a class="giftlink" href="#gift">お買い上げ金額に応じた<b>購入金額特典</b>もあります</a>
     <p class="note">※1 メラニンの生成を抑え、しみ・そばかすを防ぐ<br>＊医薬部外品 薬用 モイストクリーム PVC／薬用ホワイトニングローション VCP／Yunth 生VCリップ美容液 VCP／薬用 アイセラム R／薬用 ホワイトニング ハンドセラム OS</p>
     </div>
   </section>
@@ -159,6 +202,8 @@
       <a class="btn btn--gold" data-link="moreCoupon" href="#more">20%OFFクーポン獲得</a>
     </div>
     <div class="rows" data-mores></div>
+    <a class="giftlink" href="#gift">お買い上げ金額に応じた<b>購入金額特典</b>もあります</a>
+    <p class="note">※ポケモンパッケージ美容液・トイストーリーコラボ美容液は購入金額特典の対象外です。</p>
     <p class="note">※1 メラニンの生成を抑え、しみ・そばかすを防ぐ<br>＊医薬部外品 Yunth 美白シートマスクS／薬用ホワイトエッセンスPVC α</p>
     </div>
   </section>
@@ -179,6 +224,10 @@
     <div class="ticket">
       <p class="ticket__m"><span class="cp cp--yen"><b>7,809</b><span class="cp__r"><i class="u">円OFF</i><i class="k">クーポン</i></span></span></p>
       <a class="btn btn--gold" data-link="boostCoupon" href="#boost">7,809円OFFクーポン獲得</a>
+    </div>
+    <div class="perk">
+      <p class="perk__h">さらに 購入特典</p>
+      <ul class="perk__u"><li>AZシートマスク2枚</li><li>洗顔ハーフ</li><li>ヘアタオル</li></ul>
     </div>
     <p class="calc"><span class="num">33,000</span>円(税込)<strong>クーポン利用で<br><b>25,191</b><em>円</em></strong></p>
     <a class="btn btn--hot" data-item="yth-260" href="#">商品ページへ</a>
@@ -218,6 +267,7 @@
       <li>Yunthガチャは、12/3・12/4・12/5・12/10の20時～22時に対象商品をご注文の方から抽選で500名様限定です。対象商品とアイテムは日によって異なります。</li>
       <li>クーポンは【公式】Yunth Store楽天市場店で使用できます。獲得のうえ、ご注文時にご利用ください。利用条件はクーポン獲得ページをご確認ください。</li>
       <li>美容液4種のポイント10倍は、12/3・12/4・12/5・12/10のみです。</li>
+      <li>購入金額特典は、対象商品を含む1回のご注文の合計金額(税込)が対象です。先着特典は各日なくなり次第終了です。</li>
       <li>進呈ポイントには上限があります。詳しくは楽天市場の案内ページをご確認ください。</li>
       <li>価格は税込です。予告なく内容を変更する場合があります。</li>
     </ul>
@@ -235,7 +285,7 @@
   <a href="#boost">Deep<br>Boost</a>
 </nav>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 <script src="snow.js?v=1"></script>
 </body>
 </html>
