@@ -3,7 +3,7 @@
 
   /* ===== 差し替えはここだけ ===== */
   // URLが決まったら入れる(空のあいだはボタンを押しても移動しない)
-  var LINKS = { pdrnCoupon: '', serumCoupon: '', skinCoupon: '', boostCoupon: '', entry: '' };
+  var LINKS = { pdrnCoupon: '', serumCoupon: '', skinCoupon: '', moreCoupon: '', boostCoupon: '', entry: '' };
   var ITEM_URL = 'https://item.rakuten.co.jp/yunth/';
   // ガチャで当たるアイテムをページに出さない場合は false
   var SHOW_PRIZE = true;
@@ -13,6 +13,7 @@
     pdrn: [T('12-02T10:00:00'), T('12-02T23:59:59'), '12/2(水) 10:00', '23:59'],
     serum: [T('12-03T10:00:00'), T('12-11T09:59:59'), '12/3(木) 10:00', '12/11(金) 9:59'],
     skin: [T('12-03T10:00:00'), T('12-11T09:59:59'), '12/3(木) 10:00', '12/11(金) 9:59'],
+    more: [T('12-03T10:00:00'), T('12-11T01:59:59'), '12/3(木) 10:00', '12/11(金) 1:59'],
     boost: [T('12-03T10:00:00'), T('12-11T01:59:59'), '12/3(木) 10:00', '12/11(金) 1:59'],
     deal: [T('12-04T10:00:00'), T('12-11T09:59:59'), '12/4(金) 10:00', '12/11(金) 9:59'],
     'new': [T('12-04T20:00:00'), T('12-11T01:59:59'), '12/4(金) 20:00', '12/11(金) 1:59']
@@ -46,7 +47,19 @@
     ['yb-120-001', 'フュージョン<wbr>クレンジング', '120ml', '3,289', '2,303'],
     ['yb-115-001', '生VCホワイト<wbr>クリアフォーム', '120g', '3,960', '2,772'],
     ['yb-117-001', '生VCホワイト乳液', '75ml', '3,960', '2,772'],
-    ['10000007', '生VC美白⁠<sup>※1</sup><wbr>クリーム⁠<sup>＊</sup>', '30g', '3,960', '2,772']
+    ['10000007', '生VC美白⁠<sup>※1</sup><wbr>クリーム⁠<sup>＊</sup>', '30g', '3,960', '2,772'],
+    ['ys-r186', '生VC美白⁠<sup>※1</sup>化粧水⁠<sup>＊</sup><br>大容量セット', '120ml＋リフィル2パック', '11,000', '7,700'],
+    ['yb-118-001', 'VAリンクル<wbr>アイセラム⁠<sup>＊</sup>', '10ml', '4,950', '3,465'],
+    ['yb-113-001', '美白⁠<sup>※1</sup><wbr>ハンドセラム⁠<sup>＊</sup>', '35g 全3種', '1,980', '1,386'],
+    ['yb-114-001', '生VCリップ<wbr>美容液⁠<sup>＊</sup>', '1本', '1,650', '1,155']
+  ];
+  // 20%OFF(シートマスク・セット・コラボ美容液)。from: 1 のものは「〜」付き(いちばん安い種類の価格)
+  var MORES = [
+    ['yb-121-001', 'マルチスクエア<wbr>シートマスク', '1箱', '2,640', '2,112'],
+    ['10000001', '美白⁠<sup>※1</sup><wbr>シートマスク⁠<sup>＊</sup>', '22ml×6枚', '1,980', '1,584'],
+    ['500-08', '選べる<br>楽天市場<wbr>限定セット', '全6種', '2,200', '1,760', 1],
+    ['pokemon', 'ポケモン<wbr>パッケージ<wbr>美容液', '1ml×28包 全3種', '3,960', '3,168', 1],
+    ['toystory', 'トイストーリー<wbr>コラボ<wbr>美容液', '1ml×28包 全3種', '3,960', '3,168', 1]
   ];
   var DEALS = [
     ['yb-119-001', '飲むビタミンC リポソーム', '2.5g×28包', 50],
@@ -137,18 +150,21 @@
   window.addEventListener('load', recenter);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(recenter);
 
-  var price = function (a, b) {
-    return '<p class="item__p"><span class="num">' + a + '</span>円(税込)<br>クーポン利用で<strong><b>' + b + '</b><em>円</em></strong></p>';
+  var price = function (a, b, from) {
+    var t = from ? '〜' : '';
+    return '<p class="item__p"><span class="num">' + a + '</span>円' + t + '(税込)<br>クーポン利用で<strong><b>' + b + '</b><em>円' + t + '</em></strong></p>';
   };
   $('[data-serums]').innerHTML = SERUMS.map(function (s) {
     var it = G[s[0]];
     return '<a class="item" href="' + url(it[0]) + '" target="_blank" rel="noopener"><img src="' + src(it[1]) + '" width="720" height="720" alt="' + plain(it[2]) + '" loading="lazy">' +
       '<p class="item__n">' + it[2] + '</p><p class="item__v">' + s[1] + '</p>' + price(s[2], s[3]) + '<span class="btn btn--hot btn--s">商品ページへ</span></a>';
   }).join('');
-  $('[data-skins]').innerHTML = SKINS.map(function (s) {
+  var rowHtml = function (s) {
     return '<a class="row" href="' + url(s[0]) + '" target="_blank" rel="noopener"><img src="images/' + s[0] + '.webp" width="640" height="640" alt="' + plain(s[1]) + '" loading="lazy">' +
-      '<div><p class="item__n">' + s[1] + '</p><p class="item__v">' + s[2] + '</p>' + price(s[3], s[4]) + '<span class="btn btn--hot btn--s">商品ページへ</span></div></a>';
-  }).join('');
+      '<div><p class="item__n">' + s[1] + '</p><p class="item__v">' + s[2] + '</p>' + price(s[3], s[4], s[5]) + '<span class="btn btn--hot btn--s">商品ページへ</span></div></a>';
+  };
+  $('[data-skins]').innerHTML = SKINS.map(rowHtml).join('');
+  $('[data-mores]').innerHTML = MORES.map(rowHtml).join('');
   var back = function (n) { return '<p class="back"><span>ポイント</span>' + off(n, '還元') + '</p>'; };
   var dealInner = function (d) {
     return '<img src="images/' + (d[4] || d[0] + '.webp') + '" width="640" height="640" alt="' + plain(d[1]) + '" loading="lazy"><p class="item__n">' + d[1] + '</p><p class="item__v">' + d[2] + '</p>' + back(d[3]) + '<span class="btn btn--hot btn--s">商品ページへ</span>';
@@ -182,8 +198,9 @@
     { to: 'gacha', t: 'Yunthガチャ', s: '20:00〜22:00', b: [[3, 3], [4, 4], [5, 5], [10, 10]], c: '#f0c66a' },
     { to: 'serum', t: '美容液4種 20%OFFクーポン', s: '12/3 10:00〜12/11 9:59', b: [[3, 11]], c: 'var(--bar1)' },
     { to: 'serum', t: '美容液4種 ポイント10倍', s: '3日・4日・5日・10日', b: [[3, 3], [4, 4], [5, 5], [10, 10]], c: '#f0c66a' },
-    { to: 'skin', t: 'スキンケア4商品 30%OFFクーポン', s: '12/3 10:00〜12/11 9:59', b: [[3, 11]], c: 'var(--bar2)' },
-    { to: 'boost', t: 'Deep Boost 特別セット 32%OFF', s: '12/3 10:00〜12/11 1:59', b: [[3, 11]], c: 'var(--bar1)' },
+    { to: 'skin', t: 'スキンケア8商品 30%OFFクーポン', s: '12/3 10:00〜12/11 9:59', b: [[3, 11]], c: 'var(--bar2)' },
+    { to: 'more', t: 'シートマスクほか 20%OFFクーポン', s: '12/3 10:00〜12/11 1:59', b: [[3, 11]], c: 'var(--bar1)' },
+    { to: 'boost', t: 'Deep Boost 特別セット 7,809円OFF', s: '12/3 10:00〜12/11 1:59', b: [[3, 11]], c: 'var(--bar1)' },
     { to: 'deal', t: '楽天スーパーDEAL 最大50%還元', s: '12/4 10:00〜12/11 9:59', b: [[4, 11]], c: '#f0c66a' },
     { to: 'new', t: '新規購入者限定 ポイント+9倍', s: '12/4 20:00〜12/11 1:59', b: [[4, 11]], c: 'var(--bar2)' }
   ];
@@ -212,7 +229,8 @@
     { to: 'gacha', t: 'Yunthガチャ', v: '<b>500</b><i>名様</i>', cls: 'g' },
     { to: 'serum', t: '美容液4種<br>クーポン', v: off(20) },
     { to: 'skin', t: 'スキンケア<br>クーポン', v: off(30) },
-    { to: 'boost', t: 'Deep Boost<br>クーポン', v: off(32) },
+    { to: 'more', t: 'シートマスク<br>ほかクーポン', v: off(20) },
+    { to: 'boost', t: 'Deep Boost<br>クーポン', v: '<b>7,809</b><i>円OFF</i>', cls: 'yen' },
     { to: 'deal', t: '楽天スーパー<br>DEAL 最大', v: off(50, '還元') },
     { to: 'new', t: 'はじめての方<br>ポイント', v: '<b>+9</b><i>倍</i>' }
   ];

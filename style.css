@@ -396,3 +396,9 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .gacha__box{width:100px}
   .sec.gacha{padding-bottom:40px}
 }
+
+/* 金額OFFクーポン(Deep Boost 7,809円OFF) */
+.ticket__m .cp--yen{zoom:.6}
+.cp--yen .cp__r .u{font-family:var(--sans);font-weight:700;font-size:.4em;letter-spacing:.02em}
+.offers .yen .v>b{font-size:34px}
+.offers .yen .v>i{font-size:15px;margin-left:1px}
