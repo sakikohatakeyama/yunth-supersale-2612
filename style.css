@@ -529,3 +529,13 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .day .tgt--btns .tgt__btn{padding:3px 8px;font-size:12px}
   .day .tgt--btns .tgt__btn::after{width:5px;height:5px;margin-left:4px}
 }
+/* スマホでも特別セット画像は右側に */
+@media (max-width:600px){
+  .tier{grid-template-columns:74px minmax(0,1fr) auto}
+  .tier__a{grid-row:auto;padding:10px 2px}
+  .tier__a b{font-size:21px}.tier__a span{font-size:12px}
+  .tier__g{padding:8px 4px 8px 8px;font-size:12.5px;line-height:1.55}
+  .tier__p{grid-column:auto;justify-content:flex-end;align-self:center;padding:6px 8px 6px 0;gap:2px}
+  .tier__p img{height:46px}
+}
+@media (max-width:374px){.tier__g{font-size:11.5px}.tier__p img{height:40px}}
