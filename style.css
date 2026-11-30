@@ -476,7 +476,7 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 .tgp__o{display:flex;justify-content:center;align-items:flex-end;gap:10px;width:100%}
 .tgp__o a{height:74px}
 .tgp__o img{width:auto;height:100%}
-.tgp--1 .tgp__s a{width:78%}
+.tgp--1 .tgp__s a{width:60%}
 .tgp--1 .tgp__s a:nth-child(even){transform:none}
 .tgp+.tgt{margin-top:14px}
 @media (max-width:600px){.tgp__o a{height:58px}.tgp__s a:nth-child(even){transform:translateY(6px)}}
