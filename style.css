@@ -578,3 +578,5 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 /* 特別セットの囲み枠はなし(枠だらけにならないよう、上に金の線だけ) */
 .perk{background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--gold);max-width:none;padding:22px 4px 0}
 @media (max-width:600px){.perk{padding:18px 0 0}}
+/* 帯は同じ横幅に戻す */
+.tiers>.tier:nth-child(1),.tiers>.tier:nth-child(2){width:100%}
