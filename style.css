@@ -580,3 +580,10 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 @media (max-width:600px){.perk{padding:18px 0 0}}
 /* 帯は同じ横幅に戻す */
 .tiers>.tier:nth-child(1),.tiers>.tier:nth-child(2){width:100%}
+/* スマホ: 特別セット画像を重ねず、すき間をあける */
+@media (max-width:600px){
+  .tier__p{gap:5px}
+  .tier__p img+img{margin-left:0}
+  .tier__p img{height:56px}
+}
+@media (max-width:374px){.tier__p{gap:3px}.tier__p img{height:46px}}
