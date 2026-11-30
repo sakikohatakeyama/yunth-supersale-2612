@@ -89,13 +89,17 @@
   /* ---- 商品の描画 ---- */
   $('[data-days]').innerHTML = GACHA.map(function (g, i) {
     var prize = SHOW_PRIZE ? '<p class="day__lbl">当たるアイテム</p><p class="day__prize">' + g.prize + '</p>' : '';
-    var pics = g.items.map(function (k) {
+    var pic = function (k) {
       return '<a href="' + url(G[k][0]) + '" target="_blank" rel="noopener"><img src="images/tg-' + k + '.webp" alt="' + plain(G[k][2]) + '" loading="lazy"></a>';
-    }).join('');
+    };
+    var isSerum = function (k) { return /^(vc|va|az|pdrn)$/.test(k); };
+    var serumPics = g.items.filter(isSerum).map(pic).join('');
+    var otherPics = g.items.filter(function (k) { return !isSerum(k); }).map(pic).join('');
+    var pics = (serumPics ? '<div class="tgp__s">' + serumPics + '</div>' : '') + (otherPics ? '<div class="tgp__o">' + otherPics + '</div>' : '');
     var names = g.items.map(function (k) {
       return '<a href="' + url(G[k][0]) + '" target="_blank" rel="noopener">' + G[k][2].replace(/<br>/g, '') + '</a>';
     }).join('');
-    var size = g.items.length === 1 ? 'tgp--1' : g.items.length <= 5 ? 'tgp--m' : 'tgp--l';
+    var size = g.items.length === 1 ? 'tgp--1' : '';
     return '<article class="day"><div class="day__top"><p class="day__d">' + g.m + '<small>(' + g.w + ')</small></p><p class="state" data-gstate="' + i + '"></p></div>' +
       '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') +
       '<div class="tgp ' + size + '">' + pics + '</div><div class="tgt">' + names + '</div></div></article>';

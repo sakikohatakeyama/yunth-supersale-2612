@@ -465,17 +465,18 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tier__i{width:22px;height:30px}
   .tier__g .add::before{font-size:12px;margin-right:-3px}
 }
-/* ガチャの対象商品: 画像を並べ、商品名はまとめて下に */
-.tgp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 8px;margin-top:12px}
-.tgp a{display:grid;place-items:center}
-.tgp img{max-width:100%;width:auto;height:auto;filter:drop-shadow(0 2px 4px #0004)}
-.tgp--l a{width:calc(33.33% - 6px);height:62px}.tgp--l img{max-height:62px}
-.tgp--m a{width:calc(33.33% - 6px);height:70px}.tgp--m img{max-height:70px}
-.tgp--1 a{width:78%;height:120px}.tgp--1 img{max-height:120px}
+/* ガチャの対象商品: 上に美容液(少し重ねる)、下にその他。商品名はまとめて下に */
+.tgp{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+.tgp a{display:block}
+.tgp img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 5px #0005)}
+.tgp__s{display:flex;justify-content:center;width:100%}
+.tgp__s a{position:relative;width:31%;margin-left:-7.5%}
+.tgp__s a:first-child{margin-left:0}
+.tgp__s a:nth-child(even){transform:translateY(8px)}
+.tgp__o{display:flex;justify-content:center;align-items:flex-end;gap:10px;width:100%}
+.tgp__o a{height:74px}
+.tgp__o img{width:auto;height:100%}
+.tgp--1 .tgp__s a{width:78%}
+.tgp--1 .tgp__s a:nth-child(even){transform:none}
 .tgp+.tgt{margin-top:14px}
-@media (max-width:600px){
-  .tgp{gap:10px 6px}
-  .tgp--l a{width:calc(33.33% - 4px);height:50px}.tgp--l img{max-height:50px}
-  .tgp--m a{width:calc(33.33% - 4px);height:54px}.tgp--m img{max-height:54px}
-  .tgp--1 a{height:92px}.tgp--1 img{max-height:92px}
-}
+@media (max-width:600px){.tgp__o a{height:58px}.tgp__s a:nth-child(even){transform:translateY(6px)}}
