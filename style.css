@@ -602,3 +602,18 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tier__p{justify-content:flex-start;gap:12px;padding:12px 14px 12px 22px}
 }
 @media (min-width:601px){.tier__p{gap:9px;padding:12px 8px 12px 12px}.tier__p img{height:70px}.tier__g{padding-right:4px}}
+/* ガチャ: 「対象商品」を大きく、商品画像は少し小さく */
+.day .day__lbl.day__lbl--tgt{font-size:21px;letter-spacing:.12em}
+.tgp__s span{width:27.5%;margin-left:-6.5%}
+.tgp__o span{height:64px}
+.tgp--grid .tgp__s{width:60%}
+.tgp--grid .tgp__o span{height:112px}
+.tgp--1 .tgp__s span{width:44%}
+@media (max-width:600px){
+  .day .day__lbl.day__lbl--tgt{font-size:18px}
+  .tgp__o span{height:50px}
+  .tgp--grid .tgp__o span{height:84px}
+}
+/* 「当たるアイテム」も「対象商品」と同じ大きさに */
+.day .day__lbl{font-size:21px;letter-spacing:.12em}
+@media (max-width:600px){.day .day__lbl{font-size:18px}}

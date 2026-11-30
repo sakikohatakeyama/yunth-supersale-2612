@@ -102,7 +102,7 @@
     // 美容液4つ＋その他1つの日は、美容液を2×2、右にその他
     var size = g.items.length === 1 ? 'tgp--1' : (serums.length === 4 && others.length === 1) ? 'tgp--grid' : '';
     return '<article class="day"><div class="day__top"><p class="day__d">' + g.m + '<small>(' + g.w + ')</small></p><p class="state" data-gstate="' + i + '"></p></div>' +
-      '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') +
+      '<div class="day__body">' + prize + '<p class="day__lbl day__lbl--tgt">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') +
       '<div class="tgp ' + size + '">' + pics + '</div><div class="tgt tgt--btns">' + names + '</div></div></article>';
   }).join('');
 
