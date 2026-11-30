@@ -562,3 +562,19 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tiers>.tier:nth-child(1){width:88%}
   .tiers>.tier:nth-child(2){width:94%}
 }
+/* ポイント・10・倍の下端をそろえ、10をポイントに近づける */
+.p10__m{gap:0}
+.p10__w{position:relative;top:-.03em}
+.p10__m .pt b{margin-left:-.02em}
+.p10__m .pt i{position:relative;top:-.065em;margin-left:.02em}
+/* 大きい数字の横の日本語(単位など)の下端を数字にそろえる(Noto Sans JPはJostより下に出るため) */
+.jp,.p10__w{position:relative;top:-.03em}
+.new__m i,.gcd__n i,.offers .v>i,.calc strong em,.item__p strong em,.gacha__500 .jp{position:relative;top:-.06em}
+.new__m .jp{margin-right:.04em}
+.new__m b{margin-left:0}
+.new__m b{margin-left:-.07em;letter-spacing:-.04em}
+.new__m i{margin-left:.02em}
+.gacha__500 b{margin:0 .01em 0 -.01em}
+/* 特別セットの囲み枠はなし(枠だらけにならないよう、上に金の線だけ) */
+.perk{background:none;box-shadow:none;border-radius:0;border-top:2px solid var(--gold);max-width:none;padding:22px 4px 0}
+@media (max-width:600px){.perk{padding:18px 0 0}}
