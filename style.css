@@ -544,3 +544,13 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 /* 「ポイント」と「10」を近づける */
 .p10__m{gap:4px}
 .p10__m .pt b{margin-left:-.04em}
+/* スマホ: 特別セット画像を大きく(少し重ねて幅を節約) */
+@media (max-width:600px){
+  .tier{grid-template-columns:70px minmax(0,1fr) auto}
+  .tier__a b{font-size:20px}
+  .tier__g{padding:8px 2px 8px 8px}
+  .tier__p{gap:0;padding:6px 6px 6px 0}
+  .tier__p img{height:62px}
+  .tier__p img+img{margin-left:-3px}
+}
+@media (max-width:374px){.tier__p img{height:52px}}
