@@ -539,3 +539,8 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tier__p img{height:46px}
 }
 @media (max-width:374px){.tier__g{font-size:11.5px}.tier__p img{height:40px}}
+/* 茶色く見えないよう、パネル内の濃い面を少し明るく */
+.tier,.perk{background:#0000001f}
+/* 「ポイント」と「10」を近づける */
+.p10__m{gap:4px}
+.p10__m .pt b{margin-left:-.04em}
