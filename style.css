@@ -458,3 +458,33 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 .tgt__n{font-size:11.5px;line-height:1.35;font-weight:700;letter-spacing:0;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .tgt__n sup{font-size:8px}
 @media (max-width:600px){.day .tgt{gap:12px 4px}.day .tgt a{width:calc(33.33% - 3px)}.tgt__i{height:40px}.tgt__i img{max-height:40px}.tgt__n{font-size:11px}}
+/* 特別セット(金額別)の小さい画像 */
+.tier__g li{display:flex;align-items:center;gap:8px;min-height:38px}
+.tier__g li::before{display:none}
+.tier__i{flex:none;width:30px;height:36px;object-fit:contain;filter:drop-shadow(0 1px 2px #0005)}
+.tier__g .add::before{display:inline;content:"＋";margin-right:-6px;order:-1}
+@media (max-width:600px){.tier__g li{gap:6px;min-height:34px}.tier__i{width:24px;height:32px}}
+.tier__g li{white-space:nowrap;letter-spacing:0}
+.tier__g .add::before{margin-right:-4px}
+@media (max-width:600px){
+  .tier{grid-template-columns:92px minmax(0,1fr)}
+  .tier__a b{font-size:26px}.tier__a span{font-size:13px}
+  .tier__g{padding:8px 8px 8px 10px;font-size:14px}
+  .tier__g li{gap:5px;min-height:32px}
+  .tier__i{width:22px;height:30px}
+  .tier__g .add::before{font-size:12px;margin-right:-3px}
+}
+/* ガチャ対象商品: 数が少ない日は大きく */
+.day .tgt--1 a{width:72%}
+.tgt--1 .tgt__i{height:118px}.tgt--1 .tgt__i img{max-height:118px}
+.tgt--1 .tgt__n{font-size:16px}
+.day .tgt--m{gap:14px 8px}
+.day .tgt--m a{width:calc(33.33% - 6px)}
+.tgt--m .tgt__i{height:62px}.tgt--m .tgt__i img{max-height:62px}
+.tgt--m .tgt__n{font-size:13px}
+@media (max-width:600px){
+  .tgt--1 .tgt__i{height:88px}.tgt--1 .tgt__i img{max-height:88px}
+  .tgt--1 .tgt__n{font-size:14px}
+  .tgt--m .tgt__i{height:48px}.tgt--m .tgt__i img{max-height:48px}
+  .tgt--m .tgt__n{font-size:11.5px}
+}

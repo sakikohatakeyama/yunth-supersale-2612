@@ -99,7 +99,7 @@
       return '<a href="' + url(it[0]) + '" target="_blank" rel="noopener"><span class="tgt__i"><img src="images/tg-' + k + '.webp" alt="" loading="lazy"></span><span class="tgt__n">' + TG[k] + '</span></a>';
     }).join('');
     return '<article class="day"><div class="day__top"><p class="day__d">' + g.m + '<small>(' + g.w + ')</small></p><p class="state" data-gstate="' + i + '"></p></div>' +
-      '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') + '<div class="tgt">' + items + '</div></div></article>';
+      '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') + '<div class="tgt ' + (g.items.length === 1 ? 'tgt--1' : g.items.length <= 5 ? 'tgt--m' : '') + '">' + items + '</div></div></article>';
   }).join('');
 
   // 日別カードのスライド(左右に必ず隣のカードが見えるよう、前後に複製を置いてループさせる)
