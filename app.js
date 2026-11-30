@@ -90,20 +90,20 @@
   $('[data-days]').innerHTML = GACHA.map(function (g, i) {
     var prize = SHOW_PRIZE ? '<p class="day__lbl">当たるアイテム</p><p class="day__prize">' + g.prize + '</p>' : '';
     var pic = function (k) {
-      return '<a href="' + url(G[k][0]) + '" target="_blank" rel="noopener"><img src="images/tg-' + k + '.webp" alt="' + plain(G[k][2]) + '" loading="lazy"></a>';
+      return '<span><img src="images/tg-' + k + '.webp" alt="' + plain(G[k][2]) + '" loading="lazy"></span>';
     };
     var isSerum = function (k) { return /^(vc|va|az|pdrn)$/.test(k); };
-    var serumPics = g.items.filter(isSerum).map(pic).join('');
-    var otherPics = g.items.filter(function (k) { return !isSerum(k); }).map(pic).join('');
-    var pics = (serumPics ? '<div class="tgp__s">' + serumPics + '</div>' : '') + (otherPics ? '<div class="tgp__o">' + otherPics + '</div>' : '');
-    var names = g.items.map(function (k, j) {
-      return '<span class="tgt__it"><a href="' + url(G[k][0]) + '" target="_blank" rel="noopener">' + G[k][2].replace(/<br>|<wbr>/g, '') + '</a>' +
-        (j < g.items.length - 1 ? '<span class="tgt__sep">・</span>' : '') + '</span>';
-    }).join(' ');
-    var size = g.items.length === 1 ? 'tgp--1' : '';
+    var serums = g.items.filter(isSerum), others = g.items.filter(function (k) { return !isSerum(k); });
+    var pics = (serums.length ? '<div class="tgp__s">' + serums.map(pic).join('') + '</div>' : '') +
+      (others.length ? '<div class="tgp__o">' + others.map(pic).join('') + '</div>' : '');
+    var names = g.items.map(function (k) {
+      return '<a class="tgt__btn" href="' + url(G[k][0]) + '" target="_blank" rel="noopener">' + G[k][2].replace(/<br>|<wbr>/g, '') + '</a>';
+    }).join('');
+    // 美容液4つ＋その他1つの日は、美容液を2×2、右にその他
+    var size = g.items.length === 1 ? 'tgp--1' : (serums.length === 4 && others.length === 1) ? 'tgp--grid' : '';
     return '<article class="day"><div class="day__top"><p class="day__d">' + g.m + '<small>(' + g.w + ')</small></p><p class="state" data-gstate="' + i + '"></p></div>' +
       '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') +
-      '<div class="tgp ' + size + '">' + pics + '</div><div class="tgt">' + names + '</div></div></article>';
+      '<div class="tgp ' + size + '">' + pics + '</div><div class="tgt tgt--btns">' + names + '</div></div></article>';
   }).join('');
 
   // 日別カードのスライド(左右に必ず隣のカードが見えるよう、前後に複製を置いてループさせる)
