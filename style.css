@@ -554,3 +554,11 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tier__p img+img{margin-left:-3px}
 }
 @media (max-width:374px){.tier__p img{height:52px}}
+/* 金額が上がるほど帯を横に大きく */
+.tier{width:100%;margin:0 auto}
+.tiers>.tier:nth-child(1){width:82%}
+.tiers>.tier:nth-child(2){width:91%}
+@media (max-width:600px){
+  .tiers>.tier:nth-child(1){width:88%}
+  .tiers>.tier:nth-child(2){width:94%}
+}
