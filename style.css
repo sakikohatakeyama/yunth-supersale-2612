@@ -446,3 +446,6 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .perk__u li{font-size:15px;padding:3px 12px}
   .giftlink{font-size:15px}
 }
+/* FVクーポンの※(幅を変えないよう右肩に置く) */
+.fv__p .cp__r .k{position:relative}
+.fv__p .cp__r .k sup{position:absolute;left:100%;top:-.1em;margin-left:.08em;font-size:.55em;line-height:1;vertical-align:baseline}
