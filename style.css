@@ -596,3 +596,9 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 @media (max-width:374px){.tier__p{gap:5px;padding-left:6px}.tier__p img{height:46px}}
 @media (max-width:600px){.tier__p{gap:6px;padding-left:8px}.tier__p img{height:50px}}
 @media (max-width:374px){.tier__p{gap:4px;padding-left:5px}.tier__p img{height:42px}}
+/* PC: 画像は商品名のすぐ右から左詰めで(金額が上がるほど右に増える) */
+@media (min-width:601px){
+  .tier{grid-template-columns:168px auto minmax(0,1fr)}
+  .tier__p{justify-content:flex-start;gap:12px;padding:12px 14px 12px 22px}
+}
+@media (min-width:601px){.tier__p{gap:9px;padding:12px 8px 12px 12px}.tier__p img{height:70px}.tier__g{padding-right:4px}}
