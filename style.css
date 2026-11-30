@@ -587,3 +587,12 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tier__p img{height:56px}
 }
 @media (max-width:374px){.tier__p{gap:3px}.tier__p img{height:46px}}
+/* スマホ: 画像は商品名のすぐ右から、すき間をあけて並べる */
+@media (max-width:600px){
+  .tier{grid-template-columns:70px auto minmax(0,1fr)}
+  .tier__p{justify-content:flex-start;gap:9px;padding:6px 6px 6px 10px}
+  .tier__p img{height:58px}
+}
+@media (max-width:374px){.tier__p{gap:5px;padding-left:6px}.tier__p img{height:46px}}
+@media (max-width:600px){.tier__p{gap:6px;padding-left:8px}.tier__p img{height:50px}}
+@media (max-width:374px){.tier__p{gap:4px;padding-left:5px}.tier__p img{height:42px}}
