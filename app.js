@@ -64,7 +64,7 @@
   ];
   var DEALS = [
     ['yb-119-001', '飲むビタミンC リポソーム', '2.5g×28包', 50],
-    ['ys-r184', '美顔器 Deep&nbsp;Boost<wbr>セット', '生VC美白⁠<sup>※1</sup>美容液⁠<sup>＊</sup>、<wbr>ピュアマスク4種<wbr>各1袋', 25, 'deepboost-sq.webp'],
+    ['ys-r184', '美顔器 Deep&nbsp;Boost<wbr>セット', '生VC美白⁠<sup>※1</sup>美容液⁠<sup>＊</sup>、<wbr>ピュアマスク4種<wbr>各1袋', 30, 'deepboost-sq.webp'],
     ['111-01', '生VC美白⁠<sup>※1</sup>化粧水⁠<sup>＊</sup>', '120ml', 20],
     ['112', '生VC<wbr>トーンアップUV', '全3色 30g', 20],
     ['yb-123-001', 'クッション<wbr>ファンデーション<br>エアレス', '15g パフ付き', 20]
