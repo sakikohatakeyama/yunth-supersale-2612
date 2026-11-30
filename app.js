@@ -29,11 +29,6 @@
     mask: ['ys-r129', 'ys-r129.webp', 'ピュアマスク<br>4袋／<wbr>8袋セット'],
     boost: ['yth-260', 'deepboost-sq.webp', '美顔器<br>Deep Boost']
   };
-  // ガチャの対象商品タイル用の短い名前(画像は images/tg-キー.webp)
-  var TG = {
-    vc: '生VC美白⁠<sup>※1</sup><br>美容液⁠<sup>＊</sup>', va: '生VA<br>美容液⁠<sup>＊</sup>', az: '生AZ<br>美容液', pdrn: '生PDRN⁠<sup>※2</sup><br>美容液',
-    box: 'ピュアマスク<br>大容量ボックス', mask: 'ピュアマスク<br>4袋／8袋', boost: '美顔器<br>Deep&nbsp;Boost'
-  };
   // img: 対象商品の切り抜き画像(images/ に置いてファイル名を入れる。横長 1200×600px 目安)
   var GACHA = [
     { m: '12/3', w: '木', day: '12-03', img: '', items: ['vc'], prize: '今治タオル ＆ 乳液ミニ' },
@@ -94,12 +89,16 @@
   /* ---- 商品の描画 ---- */
   $('[data-days]').innerHTML = GACHA.map(function (g, i) {
     var prize = SHOW_PRIZE ? '<p class="day__lbl">当たるアイテム</p><p class="day__prize">' + g.prize + '</p>' : '';
-    var items = g.items.map(function (k) {
-      var it = G[k];
-      return '<a href="' + url(it[0]) + '" target="_blank" rel="noopener"><span class="tgt__i"><img src="images/tg-' + k + '.webp" alt="" loading="lazy"></span><span class="tgt__n">' + TG[k] + '</span></a>';
+    var pics = g.items.map(function (k) {
+      return '<a href="' + url(G[k][0]) + '" target="_blank" rel="noopener"><img src="images/tg-' + k + '.webp" alt="' + plain(G[k][2]) + '" loading="lazy"></a>';
     }).join('');
+    var names = g.items.map(function (k) {
+      return '<a href="' + url(G[k][0]) + '" target="_blank" rel="noopener">' + G[k][2].replace(/<br>/g, '') + '</a>';
+    }).join('');
+    var size = g.items.length === 1 ? 'tgp--1' : g.items.length <= 5 ? 'tgp--m' : 'tgp--l';
     return '<article class="day"><div class="day__top"><p class="day__d">' + g.m + '<small>(' + g.w + ')</small></p><p class="state" data-gstate="' + i + '"></p></div>' +
-      '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') + '<div class="tgt ' + (g.items.length === 1 ? 'tgt--1' : g.items.length <= 5 ? 'tgt--m' : '') + '">' + items + '</div></div></article>';
+      '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') +
+      '<div class="tgp ' + size + '">' + pics + '</div><div class="tgt">' + names + '</div></div></article>';
   }).join('');
 
   // 日別カードのスライド(左右に必ず隣のカードが見えるよう、前後に複製を置いてループさせる)
