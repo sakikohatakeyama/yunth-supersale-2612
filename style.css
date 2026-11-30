@@ -480,3 +480,19 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
 .tgp--1 .tgp__s a:nth-child(even){transform:none}
 .tgp+.tgt{margin-top:14px}
 @media (max-width:600px){.tgp__o a{height:58px}.tgp__s a:nth-child(even){transform:translateY(6px)}}
+
+/* 特別セット(金額別): 画像は各段の右側にまとめる */
+.tier{grid-template-columns:168px minmax(0,1fr) auto}
+.tier__g li{display:block;min-height:0;white-space:nowrap}
+.tier__g li::before{display:inline;content:"・";margin:0;font-size:inherit}
+.tier__g .add::before{content:"＋";margin:0;font-size:inherit}
+.tier__p{display:flex;align-items:flex-end;justify-content:flex-end;gap:6px;padding:12px 14px 12px 0}
+.tier__p img{height:78px;width:auto;filter:drop-shadow(0 2px 4px #0006)}
+@media (max-width:600px){
+  .tier{grid-template-columns:92px minmax(0,1fr)}
+  .tier__a{grid-row:1/3}
+  .tier__g{padding-bottom:2px}
+  .tier__g .add::before{font-size:inherit;margin:0}
+  .tier__p{grid-column:2;justify-content:flex-start;padding:0 10px 10px;gap:5px}
+  .tier__p img{height:52px}
+}
