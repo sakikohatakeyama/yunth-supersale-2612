@@ -96,9 +96,10 @@
     var serumPics = g.items.filter(isSerum).map(pic).join('');
     var otherPics = g.items.filter(function (k) { return !isSerum(k); }).map(pic).join('');
     var pics = (serumPics ? '<div class="tgp__s">' + serumPics + '</div>' : '') + (otherPics ? '<div class="tgp__o">' + otherPics + '</div>' : '');
-    var names = g.items.map(function (k) {
-      return '<a href="' + url(G[k][0]) + '" target="_blank" rel="noopener">' + G[k][2].replace(/<br>/g, '') + '</a>';
-    }).join('');
+    var names = g.items.map(function (k, j) {
+      return '<span class="tgt__it"><a href="' + url(G[k][0]) + '" target="_blank" rel="noopener">' + G[k][2].replace(/<br>|<wbr>/g, '') + '</a>' +
+        (j < g.items.length - 1 ? '<span class="tgt__sep">・</span>' : '') + '</span>';
+    }).join(' ');
     var size = g.items.length === 1 ? 'tgp--1' : '';
     return '<article class="day"><div class="day__top"><p class="day__d">' + g.m + '<small>(' + g.w + ')</small></p><p class="state" data-gstate="' + i + '"></p></div>' +
       '<div class="day__body">' + prize + '<p class="day__lbl">対象商品</p>' + (g.img ? '<img class="slot__img" src="' + src(g.img) + '" alt="対象商品" loading="lazy">' : '') +

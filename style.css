@@ -496,3 +496,18 @@ sup{font-size:max(10px,.42em);font-weight:500;vertical-align:super;line-height:0
   .tier__p{grid-column:2;justify-content:flex-start;padding:0 10px 10px;gap:5px}
   .tier__p img{height:52px}
 }
+/* ガチャ対象商品名: カードの両端近くまで使う */
+.day .tgt{margin-left:-14px;margin-right:-14px;gap:4px 12px}
+.day .tgt a{font-size:15px;letter-spacing:0}
+@media (max-width:600px){.day .tgt{margin-left:-6px;margin-right:-6px;gap:3px 9px}.day .tgt a{font-size:13.5px}}
+.day .tgt{display:block;text-align:center;line-height:1.75}
+.day .tgt a{display:inline;white-space:normal}
+.tgt__sep{color:var(--gold);margin:0 .1em}
+.day .tgt{text-align:justify;text-align-last:center;text-justify:inter-character}
+.day .tgt a{display:inline-block;white-space:nowrap}
+.tgt__sep{display:inline-block;margin:0 .15em}
+.tgt__it{display:inline-block;white-space:nowrap}
+.day .tgt{text-align:center;text-align-last:auto}
+.day .tgt a{font-size:14.5px}
+.tgt__sep{margin:0 .05em}
+@media (max-width:600px){.day .tgt{margin-left:-8px;margin-right:-8px}.day .tgt a{font-size:12.5px}}
