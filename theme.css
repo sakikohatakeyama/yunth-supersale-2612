@@ -9,9 +9,9 @@
   --bar1:#ff86ad;--bar2:#ffb3cb;
 }
 :root[data-theme="red"]{
-  --bg1:#b40a20;--bg2:#930014;
-  --pn1:#a3122a;--pn2:#8c0c20;
-  --deep:#6d0010;--out:#7a0012;
+  --bg1:#c4142b;--bg2:#a70c20;
+  --pn1:#b3182f;--pn2:#9d1225;
+  --deep:#860d1c;--out:#930f20;
   --tk1:#ee2c41;--tk2:#d20f28;
   --hot:#b00a20;--wine:#5c000c;--soft:#ffe0da;
   --bar1:#ff7d7d;--bar2:#ffb4a8;
